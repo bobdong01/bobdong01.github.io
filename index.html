@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bob Dong</title>
+<meta name="description" content="Bob Dong — Johns Hopkins University. Algorithms with predictions, sublinear and streaming algorithms, robust statistics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Bauhaus palette: black on white, with red, yellow and blue as accents */
+  :root {
+    color-scheme: only light;
+    --bg: #ffffff;
+    --fg: #141414;
+    --muted: #6b6b6b;
+    --red: #d62b1f;
+    --yellow: #f2b300;
+    --blue: #1d4fa0;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 4rem 1.25rem 4rem;
+    font-family: Jost, Futura, "Century Gothic", "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--fg);
+    background: var(--bg);
+  }
+  ::selection { background: var(--yellow); color: #141414; }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--blue);
+    text-decoration-thickness: 2px;
+    text-underline-offset: .22em;
+  }
+  a:hover { color: var(--blue); }
+  a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+  h1, h2 { margin: 0; }
+  h1 { font-size: 2.6rem; font-weight: 700; line-height: 1.05; letter-spacing: -.01em; }
+  p { margin: 0 0 1em; }
+  sup { font-size: .75em; line-height: 0; }
+
+  /* section heading: a shape, a small capital label, a rule to the edge */
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin: 3rem 0 1.3rem;
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+  h2::before { content: ""; flex: none; width: .8rem; height: .8rem; }
+  h2::after { content: ""; flex: 1; height: 2px; background: var(--fg); }
+  #papers h2::before { background: var(--blue); border-radius: 50%; }
+  #research h2::before { background: var(--red); }
+  #teaching h2::before { background: var(--yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+  /* header: photo on the left on a yellow block, name and contact beside it */
+  .header { display: flex; align-items: center; gap: 2.75rem; margin-bottom: 2.75rem; }
+  .header p { margin: 0; }
+  .photo { width: 150px; aspect-ratio: 4 / 5; object-fit: cover; display: block; flex: none; box-shadow: 12px 12px 0 var(--yellow); }
+  .affil { color: var(--muted); margin-top: .6rem; line-height: 1.45; }
+  .links { margin-top: .7rem; }
+  .links a + a { margin-left: 1.1rem; }
+
+  /* papers and research: title, a muted line, an optional sentence */
+  .entries { list-style: none; margin: 0; padding: 0; }
+  .entries li { margin-bottom: 1.35rem; }
+  .entries li:last-child { margin-bottom: 0; }
+  .entries p { margin: 0; }
+  .title { font-weight: 600; }
+  .meta { color: var(--muted); }
+
+  /* teaching: term in the left column, course in the right */
+  .courses { display: grid; grid-template-columns: max-content 1fr; column-gap: 1.75rem; row-gap: .4rem; margin: 0; }
+  .courses dt { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .courses dd { margin: 0; }
+
+  footer { margin-top: 3.5rem; color: var(--muted); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+
+  @media (max-width: 600px) {
+    body { font-size: 17px; padding-top: 2.25rem; }
+    h1 { font-size: 2.2rem; }
+    .header { flex-direction: column; align-items: flex-start; gap: 1.9rem; }
+    .photo { width: 120px; box-shadow: 10px 10px 0 var(--yellow); }
+    .courses { grid-template-columns: 1fr; row-gap: .1rem; }
+    .courses dd { margin-bottom: .6rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <img class="photo" src="pic.jpg" alt="Bob Dong">
+  <div>
+    <h1>Bob Dong</h1>
+    <p class="affil">Computer Science and Mathematics<br>Johns Hopkins University</p>
+    <p class="links">
+      <a href="mailto:bdong9@jh.edu">bdong9@jh.edu</a>
+      <!-- To add a CV link, upload the PDF next to this file and uncomment:
+      <a href="cv.pdf">CV</a>
+      -->
+    </p>
+  </div>
+</header>
+
+<main>
+
+<section id="about">
+  <p>I'm a senior at Johns Hopkins, double majoring in computer science and mathematics. I work with <a href="https://www.cs.jhu.edu/~mdinitz">Michael Dinitz</a> on algorithms with predictions.</p>
+  <p>My research interests are algorithms with predictions and beyond-worst-case analysis; sublinear and streaming algorithms for graphs and strings; and algorithmic high-dimensional robust statistics.</p>
+</section>
+
+<section id="papers">
+  <h2>Papers</h2>
+  <ul class="entries">
+    <li>
+      <p class="title">Tree Search With Predictions</p>
+      <p>With Michael Dinitz</p>
+      <p class="meta">NeurIPS 2026 · <a href="https://arxiv.org/abs/2605.27490">arXiv:2605.27490</a></p>
+    </li>
+    <li>
+      <p class="title">Tree Search With Distributional Predictions</p>
+      <p>With Michael Dinitz</p>
+      <p class="meta">Under review · <a href="https://arxiv.org/abs/2609.32260">arXiv:2609.32260</a></p>
+    </li>
+  </ul>
+</section>
+
+<section id="research">
+  <h2>Research</h2>
+  <ul class="entries">
+    <li>
+      <p class="title">Tree search with predictions</p>
+      <p class="meta">With Michael Dinitz</p>
+      <p>Query complexity guarantees and matching lower bounds for tree search with point and distributional predictions, with empirical evaluation. The bounds relate prediction error to tree pathwidth and, for distributional predictions, target entropy.</p>
+    </li>
+    <li>
+      <p class="title">Oblivious routing with predictions</p>
+      <p class="meta">With Michael Dinitz</p>
+      <p>The consistency–robustness tradeoff in oblivious routing given a predicted demand vector. A high-girth graph family shows that any oblivious routing scheme with consistency O(<em>C</em>) must have robustness <em>n</em><sup>Ω(1/<em>C</em>)</sup>.</p>
+    </li>
+    <li>
+      <p class="title">General graph search with predictions</p>
+      <p class="meta">Ongoing, with Michael Dinitz</p>
+      <p>Extending the tree-search framework to general graphs under point and distributional predictions.</p>
+    </li>
+    <li>
+      <p class="title">Robust high-dimensional Gaussian estimation with predictions</p>
+      <p class="meta">Ongoing, independent</p>
+      <p>How imperfect predictions of which samples are corrupted can improve robust estimation of high-dimensional Gaussians in the strong contamination model.</p>
+    </li>
+  </ul>
+</section>
+
+<section id="teaching">
+  <h2>Teaching</h2>
+  <p>Teaching assistant at Johns Hopkins.</p>
+  <dl class="courses">
+    <dt>Fall 2026</dt><dd>Introduction to Algorithms (graduate)</dd>
+    <dt>Fall 2026</dt><dd>Introduction to Optimization</dd>
+    <dt>Fall 2026</dt><dd>Calculus I</dd>
+    <dt>Fall 2024 – Summer 2026</dt><dd>Intermediate Programming</dd>
+    <dt>Spring 2026</dt><dd>Cryptology and Coding</dd>
+  </dl>
+</section>
+
+</main>
+
+<footer>Last updated December 2026</footer>
+
+</body>
+</html>
