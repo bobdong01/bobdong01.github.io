@@ -1,0 +1,73 @@
+/* The look of every page: Georgia, near-black text on warm white, one muted blue for links and headings, and a
+   grey menu down the left side. Nothing is italic except the variables in formulas (the em tags in the text). */
+:root {
+  color-scheme: only light;
+  --bg: #fbfaf7;       /* page */
+  --menu: #f3f1ec;     /* menu */
+  --fg: #1f1f1f;       /* text */
+  --blue: #3a5a80;     /* links and headings */
+}
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 56rem);   /* the menu, then the page */
+  min-height: 100vh;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+  overflow-wrap: break-word;
+}
+
+p, ul { margin: 0; }
+p + p, ul + p { margin-top: 1rem; }
+p, li { text-wrap: pretty; }
+
+a { color: var(--blue); text-decoration: none; text-underline-offset: .25em; }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (hover: hover) { a:hover { text-decoration: underline; text-decoration-style: dotted; text-decoration-color: #8a9cb1; text-decoration-thickness: 1px; } }
+
+/* menu: it keeps the left column to itself; the page you are on is underlined (aria-current="page" in the HTML says which) */
+nav { grid-row: 1 / span 9; padding: 2.2rem 1.25rem; background: var(--menu); border-right: 1px solid #e1ddd3; }
+nav p { margin-bottom: .4rem; padding-bottom: .2rem; border-bottom: 1px solid #b8b3a8; font-weight: bold; }
+nav a { display: block; padding: .1rem 0 .1rem .5rem; }
+nav a[aria-current] { color: #2a4566; text-decoration: underline; text-decoration-color: #8a9cb1; text-decoration-thickness: 1px; }
+
+main { padding: 2.25rem 2rem 4rem; }
+h1, h2 { line-height: 1.2; color: var(--blue); }
+h1 { margin: -.25em 0 .4rem; font-size: 1.5rem; }
+main > h1 { margin-bottom: 1rem; padding-bottom: .35rem; border-bottom: 1px solid #d4d4d0; }   /* not your name on the home page */
+h2 { margin: 2rem 0 .7rem; font-size: 1.25rem; }   /* not used yet: for sections within a page, such as Preprints */
+
+/* home page: the photo, cropped to 4:5 around its middle, and the text beside it */
+header { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; }
+header > div { grid-column: 2; }
+.photo { grid-row: 1 / span 2; width: 13.2rem; aspect-ratio: 4 / 5; margin-right: 1.5rem; object-fit: cover; background: var(--menu); }
+#about { margin-top: 1rem; }
+
+/* lists: square bullets; entries made of paragraphs stand further apart than one-line ones */
+ul { padding-left: clamp(1.5rem, 5vw, 2.5rem); list-style: square; }
+p + ul { margin-top: .6rem; }
+li + li { margin-top: .3rem; }
+li + li > p:first-child { margin-top: 1.5rem; }
+li p + p { margin-top: .5rem; }
+
+/* phones and narrow windows: the menu becomes a strip along the top, your name above the links, and the introduction goes below the photo */
+@media screen and (max-width: 48rem) {
+  body { display: block; }
+  nav { display: flex; flex-wrap: wrap; column-gap: clamp(.6rem, 3vw, 1.5rem); padding: .3rem 1.25rem; border-right: 0; border-bottom: 1px solid #e1ddd3; font-size: .875rem; }
+  nav p { flex-basis: 100%; margin: .45rem 0 -.25rem; padding: 0; border: 0; }
+  nav a { padding: .5rem 0; }
+  main { padding: 1.5rem 1.25rem 3rem; }
+  .photo { width: min(30vw, 9rem); margin-right: 1.25rem; }
+  #about { grid-column: 1 / -1; }
+}
+
+@media print {
+  body { display: block; }
+  nav { display: none; }
+  main { padding: .5rem 0 0; }
+  li { break-inside: avoid; }
+}
