@@ -1,0 +1,7 @@
+title: Bob Dong
+url: https://bobdong01.github.io
+timezone: America/New_York
+permalink: /blog/:title/
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
