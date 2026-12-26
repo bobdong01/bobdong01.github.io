@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} | Bob Dong</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body);"></script>
+  <style>
+    body { max-width: 700px; margin: 3rem auto; padding: 0 1rem; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <p><a href="/">Home</a> · <a href="/blog/">Blog</a></p>
+  <h1>{{ page.title }}</h1>
+  <p>{{ page.date | date: "%B %-d, %Y" }}</p>
+  {{ content }}
+</body>
+</html>
