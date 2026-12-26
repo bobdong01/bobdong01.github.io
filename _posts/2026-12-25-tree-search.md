@@ -18,7 +18,7 @@ The prediction is again a vertex $$\hat{t}$$, and its error is $$\eta = \operato
 
 ## Paper 1: Tree Search With Predictions
 
-NeurIPS 2026 · [arXiv:2605.27490](https://arxiv.org/abs/2605.27490)
+NeurIPS 2026 (Poster) · [arXiv:2605.27490](https://arxiv.org/abs/2605.27490)
 
 One might hope for $$O(\log \eta)$$ queries again. This is false. In a complete binary tree there are about $$2^{\eta}$$ vertices within distance $$\eta$$ of the guess, and each answer can take only a few values, so a counting argument shows that $$\Omega(\eta)$$ queries are needed. The branching of the tree destroys the exponential savings.
 
@@ -32,7 +32,7 @@ queries, and we prove that no algorithm can do better in general. For a path thi
 
 ## Paper 2: Tree Search With Distributional Predictions
 
-Preprint, 2026 · [arXiv:2609.32260](https://arxiv.org/abs/2609.32260)
+ICLR 2027 · [arXiv:2609.32260](https://arxiv.org/abs/2609.32260)
 
 A single guessed vertex is a crude prediction. Often we know something softer: “the target is probably around here, perhaps over there”. So suppose the target is drawn at random from a distribution $$p$$ on the vertices. We do not know $$p$$, but we are given a predicted distribution $$\hat{p}$$.
 
