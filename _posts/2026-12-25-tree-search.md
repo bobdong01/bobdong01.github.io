@@ -22,7 +22,7 @@ NeurIPS 2026 (Poster) · [arXiv:2605.27490](https://arxiv.org/abs/2605.27490)
 
 One might hope for $$O(\log \eta)$$ queries again. This is false. In a complete binary tree there are about $$2^{\eta}$$ vertices within distance $$\eta$$ of the guess, and each answer can take only a few values, so a counting argument shows that $$\Omega(\eta)$$ queries are needed. The branching of the tree destroys the exponential savings.
 
-So the answer must depend on the shape of the tree. The right measure turns out to be the *pathwidth* $$k$$, which says how far a tree is from being a path. A path has pathwidth $$1$$, a complete binary tree of height $$h$$ has pathwidth about $$h/2$$, and no tree on $$n$$ vertices has pathwidth more than $$O(\log n)$$. We give an algorithm that finds the target with
+So the answer must depend on the shape of the tree. The right measure turns out to be the *pathwidth* $$k$$, which says how far a tree is from being a path. A path has pathwidth $$1$$, a complete binary tree of height $$h$$ has pathwidth about $$O(h)$$, and no tree on $$n$$ vertices has pathwidth more than $$O(\log n)$$. We give an algorithm that finds the target with
 
 $$
 O(k \log \eta)
@@ -45,5 +45,3 @@ O\big(H(p) + k \log \eta\big)
 $$
 
 queries in expectation, and we show this is optimal. The first term is the unavoidable cost of the randomness in the target. The second is the price of the prediction error, and it has the same form as in the first paper. The algorithm repeatedly queries a “weighted centroid”, a vertex that splits the predicted probability mass into balanced pieces, and then uses the algorithm from the first paper to finish the search near the boundary of what remains. The main new idea, which we call *boundary compression*, keeps that boundary small enough for the last step to be cheap.
-
-The paper also studies a variant where one queries an edge rather than a vertex and learns on which side the target lies. There we obtain $$O(k(\log \eta + \Delta))$$ queries, where $$\Delta$$ is the largest degree of a vertex on the path from the guess to the target.
